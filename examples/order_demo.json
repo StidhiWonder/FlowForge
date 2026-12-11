@@ -1,0 +1,10 @@
+{
+  "id": "order-demo", "name": "Order intake and validation",
+  "steps": [
+    {"id":"order", "type":"set", "config":{"value":{"customer":"{{input.customer}}","amount":"{{input.amount}}"}}},
+    {"id":"csv", "type":"csv_summary", "config":{"text":"{{input.csv}}"}},
+    {"id":"amount", "type":"select", "config":{"value":"{{steps.order}}","path":"amount"}},
+    {"id":"validated", "type":"assert_equal", "config":{"left":"{{steps.amount}}","right":"{{input.amount}}"}},
+    {"id":"message", "type":"template", "config":{"text":"Order for {{steps.order.customer}}: {{steps.amount}}; imported {{steps.csv.rows}} rows."}}
+  ]
+}
